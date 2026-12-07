@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+/* ---------- Fonts ----------
+   Gilroy ships Light / Regular / Medium / Bold / Heavy. The design's "SemiBold" (600)
+   has no file of its own, so it maps to the Bold file. */
+@font-face {
+  font-family: "Gilroy";
+  src: url("./fonts/Gilroy-Light.woff") format("woff");
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Gilroy";
+  src: url("./fonts/Gilroy-Regular.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Gilroy";
+  src: url("./fonts/Gilroy-Medium.woff") format("woff");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Gilroy";
+  src: url("./fonts/Gilroy-Bold.woff") format("woff");
+  font-weight: 600 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Gilroy";
+  src: url("./fonts/Gilroy-Heavy.woff") format("woff");
+  font-weight: 800 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "TT Norms Pro";
+  src: url("./fonts/tt-norms-pro-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* ---------- Design tokens (from Figma) ---------- */
+@theme {
+  --font-gilroy: "Gilroy", ui-sans-serif, system-ui, sans-serif;
+  --font-ttnorms:
+    "TT Norms Pro", "Gilroy", ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand: #4e2fd2;
+  --color-panel: #edf4ff;
+  --color-ink: #0b0d10;
+  --color-title: #1f1f1f;
+  --color-desc: #1f1f1fbf;
+  --color-body: #484848;
+  --color-group: #a8b2bd;
+  --color-struck: #6f7882;
+  --color-price: #575757;
+  --color-sale: #d8392b;
+  --color-link: #0000ee;
+  --color-success: #0aa288;
+  --color-control: #f0f4f7;
+  --color-control-border: #e6ebf0;
+  --color-control-icon: #525963;
+  --color-divider: #d3dbe6;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white font-gilroy text-body antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+  img {
+    @apply select-none;
+  }
+}
+
+/* ---------- Reusable component styles ---------- */
+@layer components {
+  /* "STEP 1 OF 4", "REVIEW" */
+  .eyebrow {
+    @apply text-[11px] font-medium tracking-[0.14em] text-body uppercase md:text-xs xl:text-[11px];
+  }
+
+  /* Headings */
+  .step-title {
+    @apply text-[19px] leading-tight font-semibold text-ink md:text-[28px] xl:text-[22px];
+  }
+  .panel-title {
+    @apply text-[22px] leading-tight font-semibold text-title md:text-[28px] xl:text-[24px];
+  }
+  .panel-subtitle {
+    @apply text-[13px] leading-snug font-medium text-desc md:text-[15px] xl:text-[13px];
+  }
+  .group-label {
+    @apply text-[11px] font-light tracking-wide text-group uppercase md:text-xs;
+  }
+
+  /* Product card */
+  .badge-save {
+    @apply absolute top-3 left-3 rounded-full bg-brand px-2.5 py-[3px] text-[11px] leading-none font-semibold text-white md:text-xs;
+  }
+  .card-title {
+    @apply text-base leading-tight font-semibold text-title md:text-lg xl:text-base;
+  }
+  .card-desc {
+    @apply text-xs leading-snug font-medium text-desc md:text-[13px] xl:text-xs;
+  }
+  .link-learn-more {
+    @apply font-medium text-link underline underline-offset-2;
+  }
+
+  /* Variant chips */
+  .chip {
+    @apply inline-flex cursor-pointer items-center gap-1 rounded-[3px] border bg-white px-1.5 py-1 text-[11px] leading-none font-medium text-title transition-colors;
+    @apply border-control-border aria-checked:border-success hover:border-success/60;
+  }
+
+  /* Quantity stepper */
+  .stepper {
+    @apply inline-flex items-center gap-2;
+  }
+  .stepper-btn {
+    @apply grid size-[22px] shrink-0 cursor-pointer place-items-center rounded-[4px] border-2 border-control-border bg-white text-control-icon transition-colors;
+    @apply hover:bg-control disabled:cursor-not-allowed disabled:bg-control disabled:hover:bg-control;
+  }
+  .stepper-value {
+    @apply min-w-3 text-center text-sm leading-none font-medium text-ink tabular-nums md:text-[15px];
+  }
+
+  /* Prices */
+  .price-card-compare {
+    @apply text-sm font-normal text-sale line-through md:text-base;
+  }
+  .price-card-current {
+    @apply text-sm font-normal text-price md:text-base xl:text-[17px];
+  }
+  .price-review-compare {
+    @apply text-[13px] font-medium text-struck line-through md:text-sm;
+  }
+  .price-review-current {
+    @apply text-[13px] font-medium text-brand md:text-sm;
+  }
+
+  /* Buttons & links */
+  .btn-next {
+    @apply mx-auto mt-5 block cursor-pointer rounded-[7px] border border-brand bg-transparent px-6 py-2 text-base font-semibold text-brand transition-colors;
+    @apply hover:bg-brand hover:text-white md:text-lg;
+  }
+  .btn-checkout {
+    @apply w-full cursor-pointer rounded-[4px] bg-brand py-3 font-ttnorms text-base font-bold text-white transition-colors;
+    @apply hover:bg-brand/90 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-save-later {
+    @apply cursor-pointer text-sm font-normal text-body italic underline underline-offset-2 hover:text-brand;
+  }
+
+  .badge-financing {
+    @apply inline-block rounded-[3px] bg-brand px-2 py-0.5 text-xs leading-snug font-medium whitespace-nowrap text-white;
+  }
+  .savings-note {
+    @apply text-center text-[13px] font-semibold text-success md:text-sm;
+  }
+}
+
+/* Scroll works, scrollbar hidden */
+.no-scrollbar {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* old Edge */
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Edge, Safari */
+}
